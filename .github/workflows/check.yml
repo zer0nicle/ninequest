@@ -1,0 +1,24 @@
+name: Check static site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required files
+        run: |
+          test -f index.html
+          test -f css/style.css
+          test -f js/app.js
+          test -f js/kuku.js
+          test -f js/storage.js
+          test -f js/sound.js
+          test -f .nojekyll
+          grep -q 'lang="ja"' index.html
+          grep -q 'css/style.css' index.html
+          grep -q 'js/app.js' index.html
